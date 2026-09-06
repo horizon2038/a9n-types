@@ -27,6 +27,10 @@ pub struct InitInfo {
     // c-char[32] pre-release
     pub kernel_pre_release: [u8; 32],
     pub kernel_build_metadata: [u8; 32],
+    pub architecture_name: [u8; 32],
+    pub platform_name: [u8; 32],
+
+    pub core_count: Word,
 
     pub arch_info: [Word; ARCH_INFO_MAX],
 
@@ -38,8 +42,6 @@ pub struct InitInfo {
     pub generic_list: [GenericDescriptor; 128],
     // pub generic_start: CapabilityDescriptor,
     pub generic_list_count: Word,
-    // initial interrupt ports
-    // pub interrupt_port_list: [InterruptPortDescriptor; 128],
 }
 
 impl InitInfo {
@@ -85,6 +87,24 @@ impl InitInfo {
             .position(|&c| c == 0)
             .unwrap_or(self.kernel_build_metadata.len());
         core::str::from_utf8(&self.kernel_build_metadata[..len]).unwrap_or("")
+    }
+
+    pub fn get_architecture_name_string(&self) -> &str {
+        let len = self
+            .architecture_name
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(self.architecture_name.len());
+        core::str::from_utf8(&self.architecture_name[..len]).unwrap_or("")
+    }
+
+    pub fn get_platform_name_string(&self) -> &str {
+        let len = self
+            .platform_name
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(self.platform_name.len());
+        core::str::from_utf8(&self.platform_name[..len]).unwrap_or("")
     }
 }
 
