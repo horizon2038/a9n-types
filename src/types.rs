@@ -59,6 +59,7 @@ pub enum CapabilityError {
     InvalidArgument,
     Fatal,
     DebugUnimplemented,
+    TryAgain,
 }
 
 pub type CapabilityDescriptor = Word;
@@ -79,6 +80,7 @@ pub fn convert_capability_result(a0: Word, a1: Word) -> CapabilityResult {
             4 => CapabilityError::InvalidArgument,
             5 => CapabilityError::Fatal,
             6 => CapabilityError::DebugUnimplemented,
+            7 => CapabilityError::TryAgain,
             _ => CapabilityError::DebugUnimplemented,
         })
     } else {

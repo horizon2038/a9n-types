@@ -1,6 +1,6 @@
 [package]
 name = "a9n-types"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 license = "MIT"
 description = "Common, architecture-independent type definitions for the A9N Microkernel ecosystem, including capabilities, message formats, errors, and shared kernel/user data structures."

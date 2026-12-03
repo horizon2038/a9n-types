@@ -29,11 +29,13 @@
 mod frame_buffer_info;
 mod init;
 mod ipc_buffer;
+mod interrupt;
 mod message_info;
 mod types;
 
 pub use frame_buffer_info::*;
 pub use init::*;
 pub use ipc_buffer::*;
+pub use interrupt::*;
 pub use message_info::*;
 pub use types::*;
